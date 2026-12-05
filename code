@@ -1,0 +1,26 @@
+class Solution {
+public:
+    ListNode* deleteDuplicates(ListNode* head) {
+        // Edge case: empty list or single node has no duplicates
+        if (head == nullptr || head->next == nullptr) {
+            return head;
+        }
+
+        ListNode* curr = head;
+
+        // Traverse until the second-to-last node
+        while (curr != nullptr && curr->next != nullptr) {
+            if (curr->val == curr->next->val) {
+                // Store duplicate node to free memory cleanly
+                ListNode* duplicate = curr->next;
+                curr->next = curr->next->next;
+                delete duplicate;
+            } else {
+                // Move forward only when the next node has a distinct value
+                curr = curr->next;
+            }
+        }
+
+        return head;
+    }
+};
